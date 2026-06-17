@@ -1,0 +1,4790 @@
+[
+  {
+    "tool_name": "ha_get_addon",
+    "title": "Get Add-ons",
+    "description": "Get Home Assistant add-ons - list installed, available, or get details for one.",
+    "category": "Add-ons",
+    "tags": [
+      "Add-ons"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_addons.py",
+    "parameter_count": 5,
+    "required_parameter_count": 0,
+    "parameters": {
+      "source": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "slug": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "include_stats": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "repository": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "query": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_manage_addon",
+    "title": "Manage Add-on",
+    "description": "Manage a Home Assistant add-on — update its configuration or call its internal API.",
+    "category": "Add-ons",
+    "tags": [
+      "Add-ons"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_addons.py",
+    "parameter_count": 23,
+    "required_parameter_count": 0,
+    "parameters": {
+      "slug": {
+        "type": "str",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": ""
+      },
+      "path": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "method": {
+        "type": "str",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "GET"
+      },
+      "body": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "debug": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "port": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "offset": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 0
+      },
+      "limit": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "websocket": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "wait_for_close": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      },
+      "message_limit": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "message_offset": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 0
+      },
+      "summarize": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      },
+      "python_transform": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "options": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "network": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "boot": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "auto_update": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "watchdog": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "array_patch": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "request_headers": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "action": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "repository": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_list_floors_areas",
+    "title": "List Floors and Areas",
+    "description": "List floors sorted by level ascending, each with their assigned areas nested, plus areas without a floor.",
+    "category": "Areas & Floors",
+    "tags": [
+      "Areas & Floors"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_areas.py",
+    "parameter_count": 2,
+    "required_parameter_count": 0,
+    "parameters": {
+      "fields": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "area_fields": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_remove_area_or_floor",
+    "title": "Remove Area or Floor",
+    "description": "Remove a Home Assistant area or floor.",
+    "category": "Areas & Floors",
+    "tags": [
+      "Areas & Floors"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_areas.py",
+    "parameter_count": 2,
+    "required_parameter_count": 2,
+    "parameters": {
+      "kind": {
+        "type": "Literal",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "kind",
+      "id"
+    ],
+    "example_input": {
+      "kind": "<valid_literal>",
+      "id": "<id>"
+    }
+  },
+  {
+    "tool_name": "ha_set_area_or_floor",
+    "title": "Create or Update Area or Floor",
+    "description": "Create or update a Home Assistant area or floor.",
+    "category": "Areas & Floors",
+    "tags": [
+      "Areas & Floors"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_areas.py",
+    "parameter_count": 8,
+    "required_parameter_count": 1,
+    "parameters": {
+      "kind": {
+        "type": "Literal",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "name": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "floor_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "level": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "icon": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "aliases": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "picture": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "kind"
+    ],
+    "example_input": {
+      "kind": "<valid_literal>"
+    }
+  },
+  {
+    "tool_name": "ha_manage_pipeline",
+    "title": "Manage Assist Pipeline",
+    "description": "Manage Home Assistant Assist pipelines.",
+    "category": "Assist",
+    "tags": [
+      "Assist"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_voice_assistant.py",
+    "parameter_count": 16,
+    "required_parameter_count": 1,
+    "parameters": {
+      "action": {
+        "type": "PipelineAction",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "pipeline_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "name": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "conversation_engine": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "base_pipeline_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "conversation_language": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "language": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "stt_engine": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "stt_language": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "tts_engine": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "tts_language": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "tts_voice": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "wake_word_entity": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "wake_word_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "prefer_local_intents": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "make_preferred": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      }
+    },
+    "required_parameters": [
+      "action"
+    ],
+    "example_input": {
+      "action": "<action>"
+    }
+  },
+  {
+    "tool_name": "ha_config_get_automation",
+    "title": "Get Automation Config",
+    "description": "Retrieve Home Assistant automation configuration.",
+    "category": "Automations",
+    "tags": [
+      "Automations"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_config_automations.py",
+    "parameter_count": 1,
+    "required_parameter_count": 1,
+    "parameters": {
+      "identifier": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "identifier"
+    ],
+    "example_input": {
+      "identifier": "<identifier>"
+    }
+  },
+  {
+    "tool_name": "ha_config_remove_automation",
+    "title": "Remove Automation",
+    "description": "Delete a Home Assistant automation.",
+    "category": "Automations",
+    "tags": [
+      "Automations"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_config_automations.py",
+    "parameter_count": 2,
+    "required_parameter_count": 1,
+    "parameters": {
+      "identifier": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "wait": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      }
+    },
+    "required_parameters": [
+      "identifier"
+    ],
+    "example_input": {
+      "identifier": "<identifier>"
+    }
+  },
+  {
+    "tool_name": "ha_config_set_automation",
+    "title": "Create or Update Automation",
+    "description": "Create or update a Home Assistant automation. MUST call ha_get_skill_guide first.",
+    "category": "Automations",
+    "tags": [
+      "Automations"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_config_automations.py",
+    "parameter_count": 6,
+    "required_parameter_count": 0,
+    "parameters": {
+      "config": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "identifier": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "python_transform": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "config_hash": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "category": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "wait": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_get_blueprint",
+    "title": "Get Blueprint",
+    "description": "Get blueprint information - list all blueprints or get details for a specific one.",
+    "category": "Blueprints",
+    "tags": [
+      "Blueprints"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_blueprints.py",
+    "parameter_count": 2,
+    "required_parameter_count": 0,
+    "parameters": {
+      "path": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "domain": {
+        "type": "str",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "automation"
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_import_blueprint",
+    "title": "Import Blueprint",
+    "description": "Import a blueprint from a URL.",
+    "category": "Blueprints",
+    "tags": [
+      "Blueprints"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_blueprints.py",
+    "parameter_count": 1,
+    "required_parameter_count": 1,
+    "parameters": {
+      "url": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "url"
+    ],
+    "example_input": {
+      "url": "<url>"
+    }
+  },
+  {
+    "tool_name": "ha_config_get_calendar_events",
+    "title": "Get Calendar Events",
+    "description": "Retrieve calendar events from a calendar entity.",
+    "category": "Calendar",
+    "tags": [
+      "Calendar"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_calendar.py",
+    "parameter_count": 4,
+    "required_parameter_count": 1,
+    "parameters": {
+      "entity_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "start": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "end": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "max_results": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 20
+      }
+    },
+    "required_parameters": [
+      "entity_id"
+    ],
+    "example_input": {
+      "entity_id": "<entity_id>"
+    }
+  },
+  {
+    "tool_name": "ha_config_remove_calendar_event",
+    "title": "Remove Calendar Event",
+    "description": "Delete an event from a calendar.",
+    "category": "Calendar",
+    "tags": [
+      "Calendar"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_calendar.py",
+    "parameter_count": 4,
+    "required_parameter_count": 2,
+    "parameters": {
+      "entity_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "uid": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "recurrence_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "recurrence_range": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "entity_id",
+      "uid"
+    ],
+    "example_input": {
+      "entity_id": "<entity_id>",
+      "uid": "<uid>"
+    }
+  },
+  {
+    "tool_name": "ha_config_set_calendar_event",
+    "title": "Create or Update Calendar Event",
+    "description": "Create a new event in a calendar.",
+    "category": "Calendar",
+    "tags": [
+      "Calendar"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_calendar.py",
+    "parameter_count": 6,
+    "required_parameter_count": 4,
+    "parameters": {
+      "entity_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "summary": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "start": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "end": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "description": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "location": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "entity_id",
+      "summary",
+      "start",
+      "end"
+    ],
+    "example_input": {
+      "entity_id": "<entity_id>",
+      "summary": "<summary>",
+      "start": "<start>",
+      "end": "<end>"
+    }
+  },
+  {
+    "tool_name": "ha_get_camera_image",
+    "title": "Get Camera Image",
+    "description": "Retrieve a snapshot image from a Home Assistant camera entity.",
+    "category": "Camera",
+    "tags": [
+      "Camera"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_camera.py",
+    "parameter_count": 3,
+    "required_parameter_count": 1,
+    "parameters": {
+      "entity_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "width": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "height": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "entity_id"
+    ],
+    "example_input": {
+      "entity_id": "<entity_id>"
+    }
+  },
+  {
+    "tool_name": "ha_get_dashboard_screenshot",
+    "title": "Get Dashboard Screenshot",
+    "description": "Get a rendered PNG image of a Home Assistant Lovelace dashboard view.",
+    "category": "Dashboard",
+    "tags": [
+      "Dashboard",
+      "beta"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_dashboard_screenshot.py",
+    "parameter_count": 6,
+    "required_parameter_count": 1,
+    "parameters": {
+      "dashboard_path": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "width": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "height": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "zoom": {
+        "type": "float",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 1.0
+      },
+      "wait_ms": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "full_page": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      }
+    },
+    "required_parameters": [
+      "dashboard_path"
+    ],
+    "example_input": {
+      "dashboard_path": "<dashboard_path>"
+    }
+  },
+  {
+    "tool_name": "ha_config_delete_dashboard",
+    "title": "Delete Dashboard",
+    "description": "Delete a storage-mode dashboard completely.",
+    "category": "Dashboards",
+    "tags": [
+      "Dashboards"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_config_dashboards.py",
+    "parameter_count": 1,
+    "required_parameter_count": 1,
+    "parameters": {
+      "url_path": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "url_path"
+    ],
+    "example_input": {
+      "url_path": "<url_path>"
+    }
+  },
+  {
+    "tool_name": "ha_config_delete_dashboard_resource",
+    "title": "Delete Dashboard Resource",
+    "description": "Delete a dashboard resource.",
+    "category": "Dashboards",
+    "tags": [
+      "Dashboards"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_resources.py",
+    "parameter_count": 1,
+    "required_parameter_count": 1,
+    "parameters": {
+      "resource_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "resource_id"
+    ],
+    "example_input": {
+      "resource_id": "<resource_id>"
+    }
+  },
+  {
+    "tool_name": "ha_config_get_dashboard",
+    "title": "Get Dashboard",
+    "description": "Get dashboard info - list all dashboards, get config, or search for cards.",
+    "category": "Dashboards",
+    "tags": [
+      "Dashboards"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_config_dashboards.py",
+    "parameter_count": 9,
+    "required_parameter_count": 0,
+    "parameters": {
+      "url_path": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "list_only": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "force_reload": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "entity_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "card_type": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "heading": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "include_config": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "include_screenshot": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "full_page": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_config_list_dashboard_resources",
+    "title": "List Dashboard Resources",
+    "description": "List all Lovelace dashboard resources (custom cards, themes, CSS/JS).",
+    "category": "Dashboards",
+    "tags": [
+      "Dashboards"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_resources.py",
+    "parameter_count": 1,
+    "required_parameter_count": 0,
+    "parameters": {
+      "include_content": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_config_set_dashboard",
+    "title": "Create or Update Dashboard",
+    "description": "Create or update a Home Assistant dashboard. MUST call ha_get_skill_guide first.",
+    "category": "Dashboards",
+    "tags": [
+      "Dashboards"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_config_dashboards.py",
+    "parameter_count": 10,
+    "required_parameter_count": 1,
+    "parameters": {
+      "url_path": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "config": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "python_transform": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "config_hash": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "title": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "icon": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "require_admin": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "show_in_sidebar": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "return_screenshot": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "full_page": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      }
+    },
+    "required_parameters": [
+      "url_path"
+    ],
+    "example_input": {
+      "url_path": "<url_path>"
+    }
+  },
+  {
+    "tool_name": "ha_config_set_dashboard_resource",
+    "title": "Set Dashboard Resource",
+    "description": "Create or update a dashboard resource (inline code or external URL).",
+    "category": "Dashboards",
+    "tags": [
+      "Dashboards"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_resources.py",
+    "parameter_count": 4,
+    "required_parameter_count": 0,
+    "parameters": {
+      "content": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "url": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "resource_type": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "module"
+      },
+      "resource_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_get_device",
+    "title": "Get Device (incl. Zigbee/ZHA/Z2M and Z-Wave)",
+    "description": "Get device information with pagination, including Zigbee (ZHA/Z2M) and Z-Wave JS devices.",
+    "category": "Device Registry",
+    "tags": [
+      "Device Registry",
+      "Z-Wave",
+      "Zigbee"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_registry.py",
+    "parameter_count": 8,
+    "required_parameter_count": 0,
+    "parameters": {
+      "device_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "entity_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "integration": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "area_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "manufacturer": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "limit": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 50
+      },
+      "offset": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 0
+      },
+      "detail_level": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "summary"
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_remove_device",
+    "title": "Remove Device",
+    "description": "Remove an orphaned device from the Home Assistant device registry.",
+    "category": "Device Registry",
+    "tags": [
+      "Device Registry"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_registry.py",
+    "parameter_count": 1,
+    "required_parameter_count": 1,
+    "parameters": {
+      "device_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "device_id"
+    ],
+    "example_input": {
+      "device_id": "<device_id>"
+    }
+  },
+  {
+    "tool_name": "ha_set_device",
+    "title": "Set Device",
+    "description": "Update device properties such as name, area, disabled state, or labels.",
+    "category": "Device Registry",
+    "tags": [
+      "Device Registry"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_registry.py",
+    "parameter_count": 5,
+    "required_parameter_count": 1,
+    "parameters": {
+      "device_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "name": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "area_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "disabled_by": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "labels": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "device_id"
+    ],
+    "example_input": {
+      "device_id": "<device_id>"
+    }
+  },
+  {
+    "tool_name": "ha_manage_energy_prefs",
+    "title": "Manage Energy Dashboard Preferences",
+    "description": "Manage the Home Assistant Energy Dashboard preferences.",
+    "category": "Energy",
+    "tags": [
+      "Energy"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_energy.py",
+    "parameter_count": 9,
+    "required_parameter_count": 1,
+    "parameters": {
+      "mode": {
+        "type": "Literal",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "config": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "config_hash": {
+        "type": "str",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "dry_run": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "stat_consumption": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "name": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "included_in_stat": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "water": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "source": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "mode"
+    ],
+    "example_input": {
+      "mode": "<valid_literal>"
+    }
+  },
+  {
+    "tool_name": "ha_get_entity",
+    "title": "Get Entity",
+    "description": "Get entity registry information for one or more entities.",
+    "category": "Entity Registry",
+    "tags": [
+      "Entity Registry"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_entities.py",
+    "parameter_count": 1,
+    "required_parameter_count": 1,
+    "parameters": {
+      "entity_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "entity_id"
+    ],
+    "example_input": {
+      "entity_id": "<entity_id>"
+    }
+  },
+  {
+    "tool_name": "ha_get_entity_exposure",
+    "title": "Get Entity Exposure",
+    "description": "Get entity exposure settings - list all or get settings for a specific entity.",
+    "category": "Entity Registry",
+    "tags": [
+      "Entity Registry"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_voice_assistant.py",
+    "parameter_count": 2,
+    "required_parameter_count": 0,
+    "parameters": {
+      "entity_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "assistant": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_remove_entity",
+    "title": "Remove Entity",
+    "description": "Remove an entity from the Home Assistant entity registry.",
+    "category": "Entity Registry",
+    "tags": [
+      "Entity Registry"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_entities.py",
+    "parameter_count": 1,
+    "required_parameter_count": 1,
+    "parameters": {
+      "entity_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "entity_id"
+    ],
+    "example_input": {
+      "entity_id": "<entity_id>"
+    }
+  },
+  {
+    "tool_name": "ha_set_entity",
+    "title": "Set Entity",
+    "description": "Update entity properties in the entity registry.",
+    "category": "Entity Registry",
+    "tags": [
+      "Entity Registry"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_entities.py",
+    "parameter_count": 15,
+    "required_parameter_count": 1,
+    "parameters": {
+      "entity_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "area_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "name": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "icon": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "device_class": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "options": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "enabled": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "hidden": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "aliases": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "categories": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "labels": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "label_operation": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "set"
+      },
+      "expose_to": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "new_entity_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "new_device_name": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "entity_id"
+    ],
+    "example_input": {
+      "entity_id": "<entity_id>"
+    }
+  },
+  {
+    "tool_name": "ha_delete_file",
+    "title": "Delete File",
+    "description": "Delete a file from allowed directories in the Home Assistant config.",
+    "category": "Files",
+    "tags": [
+      "Files",
+      "beta"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_filesystem.py",
+    "parameter_count": 2,
+    "required_parameter_count": 1,
+    "parameters": {
+      "path": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "confirm": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      }
+    },
+    "required_parameters": [
+      "path"
+    ],
+    "example_input": {
+      "path": "<path>"
+    }
+  },
+  {
+    "tool_name": "ha_list_files",
+    "title": "List Files",
+    "description": "List files in a directory within the Home Assistant config directory.",
+    "category": "Files",
+    "tags": [
+      "Files",
+      "beta"
+    ],
+    "read_only": true,
+    "idempotent": false,
+    "source_file": "tools_filesystem.py",
+    "parameter_count": 2,
+    "required_parameter_count": 1,
+    "parameters": {
+      "path": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "pattern": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "path"
+    ],
+    "example_input": {
+      "path": "<path>"
+    }
+  },
+  {
+    "tool_name": "ha_read_file",
+    "title": "Read File",
+    "description": "Read a file from the Home Assistant config directory.",
+    "category": "Files",
+    "tags": [
+      "Files",
+      "beta"
+    ],
+    "read_only": true,
+    "idempotent": false,
+    "source_file": "tools_filesystem.py",
+    "parameter_count": 2,
+    "required_parameter_count": 1,
+    "parameters": {
+      "path": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "tail_lines": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "path"
+    ],
+    "example_input": {
+      "path": "<path>"
+    }
+  },
+  {
+    "tool_name": "ha_write_file",
+    "title": "Write File",
+    "description": "Write a file to allowed directories in the Home Assistant config.",
+    "category": "Files",
+    "tags": [
+      "Files",
+      "beta"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_filesystem.py",
+    "parameter_count": 4,
+    "required_parameter_count": 2,
+    "parameters": {
+      "path": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "content": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "overwrite": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "create_dirs": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      }
+    },
+    "required_parameters": [
+      "path",
+      "content"
+    ],
+    "example_input": {
+      "path": "<path>",
+      "content": "<content>"
+    }
+  },
+  {
+    "tool_name": "ha_config_list_groups",
+    "title": "List Groups",
+    "description": "List all Home Assistant entity groups with their member entities.",
+    "category": "Groups",
+    "tags": [
+      "Groups"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_groups.py",
+    "parameter_count": 0,
+    "required_parameter_count": 0,
+    "parameters": {},
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_config_remove_group",
+    "title": "Remove Group",
+    "description": "Remove a service-based Home Assistant entity group via the group.remove service.",
+    "category": "Groups",
+    "tags": [
+      "Groups"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_groups.py",
+    "parameter_count": 2,
+    "required_parameter_count": 1,
+    "parameters": {
+      "object_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "wait": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      }
+    },
+    "required_parameters": [
+      "object_id"
+    ],
+    "example_input": {
+      "object_id": "<object_id>"
+    }
+  },
+  {
+    "tool_name": "ha_config_set_group",
+    "title": "Create or Update Group",
+    "description": "Create or update a service-based Home Assistant entity group via the group.set service.",
+    "category": "Groups",
+    "tags": [
+      "Groups"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_groups.py",
+    "parameter_count": 8,
+    "required_parameter_count": 1,
+    "parameters": {
+      "object_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "entities": {
+        "type": "list",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "name": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "icon": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "all_on": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "add_entities": {
+        "type": "list",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "remove_entities": {
+        "type": "list",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "wait": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      }
+    },
+    "required_parameters": [
+      "object_id"
+    ],
+    "example_input": {
+      "object_id": "<object_id>"
+    }
+  },
+  {
+    "tool_name": "ha_get_hacs_info",
+    "title": "Get HACS Info",
+    "description": "Get HACS (Home Assistant Community Store) data — search the store or fetch repository details.",
+    "category": "HACS",
+    "tags": [
+      "HACS"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_hacs.py",
+    "parameter_count": 7,
+    "required_parameter_count": 1,
+    "parameters": {
+      "action": {
+        "type": "Literal",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "query": {
+        "type": "str",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": ""
+      },
+      "category": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "installed_only": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "max_results": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 10
+      },
+      "offset": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 0
+      },
+      "repository_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "action"
+    ],
+    "example_input": {
+      "action": "<valid_literal>"
+    }
+  },
+  {
+    "tool_name": "ha_manage_hacs",
+    "title": "Manage HACS",
+    "description": "Manage HACS (Home Assistant Community Store) — install/update or add custom repositories.",
+    "category": "HACS",
+    "tags": [
+      "HACS"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_hacs.py",
+    "parameter_count": 5,
+    "required_parameter_count": 1,
+    "parameters": {
+      "action": {
+        "type": "Literal",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "repository_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "version": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "repository": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "category": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "action"
+    ],
+    "example_input": {
+      "action": "<valid_literal>"
+    }
+  },
+  {
+    "tool_name": "ha_config_list_helpers",
+    "title": "List Helpers",
+    "description": "List all Home Assistant helpers of a specific type with their configurations.",
+    "category": "Helper Entities",
+    "tags": [
+      "Helper Entities"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_config_helpers.py",
+    "parameter_count": 1,
+    "required_parameter_count": 1,
+    "parameters": {
+      "helper_type": {
+        "type": "Literal",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "helper_type"
+    ],
+    "example_input": {
+      "helper_type": "<valid_literal>"
+    }
+  },
+  {
+    "tool_name": "ha_config_set_helper",
+    "title": "Create or Update Helper",
+    "description": "Create or update Home Assistant helper entities and config subentries\n(28 types, unified interface). MUST call ha_get_skill_guide first.",
+    "category": "Helper Entities",
+    "tags": [
+      "Helper Entities"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_config_helpers.py",
+    "parameter_count": 41,
+    "required_parameter_count": 1,
+    "parameters": {
+      "helper_type": {
+        "type": "Literal",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "name": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "helper_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "entry_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "subentry_type": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "subentry_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "show_advanced_options": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "icon": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "area_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "labels": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "min_value": {
+        "type": "float",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "max_value": {
+        "type": "float",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "step": {
+        "type": "float",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "unit_of_measurement": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "options": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "initial": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "mode": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "has_date": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "has_time": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "restore": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "duration": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "monday": {
+        "type": "list",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "tuesday": {
+        "type": "list",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "wednesday": {
+        "type": "list",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "thursday": {
+        "type": "list",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "friday": {
+        "type": "list",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "saturday": {
+        "type": "list",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "sunday": {
+        "type": "list",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "latitude": {
+        "type": "float",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "longitude": {
+        "type": "float",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "radius": {
+        "type": "float",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "passive": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "user_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "device_trackers": {
+        "type": "list",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "picture": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "tag_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "description": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "category": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "config": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "wait": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      },
+      "action": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "helper_type"
+    ],
+    "example_input": {
+      "helper_type": "<valid_literal>"
+    }
+  },
+  {
+    "tool_name": "ha_remove_helpers_integrations",
+    "title": "Remove Helper or Integration",
+    "description": "Remove a Home Assistant helper or integration config entry.",
+    "category": "Helper Entities",
+    "tags": [
+      "Helper Entities",
+      "Integrations"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_integrations.py",
+    "parameter_count": 5,
+    "required_parameter_count": 1,
+    "parameters": {
+      "target": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "helper_type": {
+        "type": "HelperTypeLiteral",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "subentry_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "confirm": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "wait": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      }
+    },
+    "required_parameters": [
+      "target"
+    ],
+    "example_input": {
+      "target": "<target>"
+    }
+  },
+  {
+    "tool_name": "ha_get_automation_traces",
+    "title": "Get Automation Traces",
+    "description": "Retrieve execution traces for automations and scripts to debug issues.",
+    "category": "History & Statistics",
+    "tags": [
+      "History & Statistics"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_traces.py",
+    "parameter_count": 8,
+    "required_parameter_count": 1,
+    "parameters": {
+      "automation_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "run_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "limit": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 10
+      },
+      "deduplicate": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      },
+      "detailed": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "sections": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "offset": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 0
+      },
+      "order": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "newest"
+      }
+    },
+    "required_parameters": [
+      "automation_id"
+    ],
+    "example_input": {
+      "automation_id": "<automation_id>"
+    }
+  },
+  {
+    "tool_name": "ha_get_history",
+    "title": "Get Entity History or Statistics",
+    "description": "Retrieve historical data from Home Assistant's recorder.",
+    "category": "History & Statistics",
+    "tags": [
+      "History & Statistics"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_history.py",
+    "parameter_count": 12,
+    "required_parameter_count": 1,
+    "parameters": {
+      "entity_ids": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "source": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "history"
+      },
+      "start_time": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "end_time": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "minimal_response": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      },
+      "significant_changes_only": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      },
+      "limit": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "offset": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "period": {
+        "type": "str",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "day"
+      },
+      "statistic_types": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "order": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "desc"
+      },
+      "fields": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "entity_ids"
+    ],
+    "example_input": {
+      "entity_ids": "<entity_ids>"
+    }
+  },
+  {
+    "tool_name": "ha_get_logs",
+    "title": "Get Logs",
+    "description": "Get Home Assistant logs from various sources.",
+    "category": "History & Statistics",
+    "tags": [
+      "History & Statistics"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_utility.py",
+    "parameter_count": 10,
+    "required_parameter_count": 0,
+    "parameters": {
+      "source": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "logbook"
+      },
+      "limit": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "search": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "hours_back": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 1
+      },
+      "entity_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "end_time": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "offset": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 0
+      },
+      "compact": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      },
+      "level": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "slug": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_get_integration",
+    "title": "Get Integration",
+    "description": "Get integration (config entry) information with pagination.",
+    "category": "Integrations",
+    "tags": [
+      "Integrations"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_integrations.py",
+    "parameter_count": 20,
+    "required_parameter_count": 0,
+    "parameters": {
+      "entry_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "query": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "domain": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "include_options": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "include_schema": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "include_subentries": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "include_subentry_schema": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "subentry_type": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "subentry_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "show_advanced_options": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "exact_match": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      },
+      "limit": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 50
+      },
+      "offset": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 0
+      },
+      "include_diagnostics": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "device_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "diagnostics_fields": {
+        "type": "list",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "diagnostics_truncate_at_bytes": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "diagnostics_data_path": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "diagnostics_data_offset": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": 0
+      },
+      "diagnostics_data_limit": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_get_system_health",
+    "title": "Get System Health (incl. ZHA/Z-Wave/integration diagnostics)",
+    "description": "Get Home Assistant system health, including Zigbee (ZHA), Z-Wave JS, and per-integration diagnostics dumps.",
+    "category": "Integrations",
+    "tags": [
+      "Integrations",
+      "System",
+      "Z-Wave",
+      "Zigbee"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_system.py",
+    "parameter_count": 9,
+    "required_parameter_count": 0,
+    "parameters": {
+      "include": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "include_dismissed_repairs": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "config_entry_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "device_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "diagnostics_fields": {
+        "type": "list",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "diagnostics_truncate_at_bytes": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "diagnostics_data_path": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "diagnostics_data_offset": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 0
+      },
+      "diagnostics_data_limit": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_set_integration_enabled",
+    "title": "Set Integration Enabled",
+    "description": "Enable/disable integration (config entry).",
+    "category": "Integrations",
+    "tags": [
+      "Integrations"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_integrations.py",
+    "parameter_count": 2,
+    "required_parameter_count": 2,
+    "parameters": {
+      "entry_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "enabled": {
+        "type": "bool",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "entry_id",
+      "enabled"
+    ],
+    "example_input": {
+      "entry_id": "<entry_id>",
+      "enabled": true
+    }
+  },
+  {
+    "tool_name": "ha_config_get_category",
+    "title": "Get Category",
+    "description": "Get category info - list all categories for a scope or get a specific one by ID.",
+    "category": "Labels & Categories",
+    "tags": [
+      "Labels & Categories"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_categories.py",
+    "parameter_count": 2,
+    "required_parameter_count": 1,
+    "parameters": {
+      "scope": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "category_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "scope"
+    ],
+    "example_input": {
+      "scope": "<scope>"
+    }
+  },
+  {
+    "tool_name": "ha_config_get_label",
+    "title": "Get Label",
+    "description": "Get label info - list all labels or get a specific one by ID.",
+    "category": "Labels & Categories",
+    "tags": [
+      "Labels & Categories"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_labels.py",
+    "parameter_count": 1,
+    "required_parameter_count": 0,
+    "parameters": {
+      "label_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_config_remove_category",
+    "title": "Remove Category",
+    "description": "Delete a Home Assistant category.",
+    "category": "Labels & Categories",
+    "tags": [
+      "Labels & Categories"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_categories.py",
+    "parameter_count": 2,
+    "required_parameter_count": 2,
+    "parameters": {
+      "scope": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "category_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "scope",
+      "category_id"
+    ],
+    "example_input": {
+      "scope": "<scope>",
+      "category_id": "<category_id>"
+    }
+  },
+  {
+    "tool_name": "ha_config_remove_label",
+    "title": "Remove Label",
+    "description": "Delete a Home Assistant label.",
+    "category": "Labels & Categories",
+    "tags": [
+      "Labels & Categories"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_labels.py",
+    "parameter_count": 1,
+    "required_parameter_count": 1,
+    "parameters": {
+      "label_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "label_id"
+    ],
+    "example_input": {
+      "label_id": "<label_id>"
+    }
+  },
+  {
+    "tool_name": "ha_config_set_category",
+    "title": "Create or Update Category",
+    "description": "Create or update a Home Assistant category.",
+    "category": "Labels & Categories",
+    "tags": [
+      "Labels & Categories"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_categories.py",
+    "parameter_count": 4,
+    "required_parameter_count": 2,
+    "parameters": {
+      "name": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "scope": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "category_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "icon": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "name",
+      "scope"
+    ],
+    "example_input": {
+      "name": "<name>",
+      "scope": "<scope>"
+    }
+  },
+  {
+    "tool_name": "ha_config_set_label",
+    "title": "Create or Update Label",
+    "description": "Create or update a Home Assistant label.",
+    "category": "Labels & Categories",
+    "tags": [
+      "Labels & Categories"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_labels.py",
+    "parameter_count": 5,
+    "required_parameter_count": 1,
+    "parameters": {
+      "name": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "label_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "color": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "icon": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "description": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "name"
+    ],
+    "example_input": {
+      "name": "<name>"
+    }
+  },
+  {
+    "tool_name": "ha_config_get_scene",
+    "title": "Get Scene Config",
+    "description": "Retrieve Home Assistant scene configuration.",
+    "category": "Scenes",
+    "tags": [
+      "Scenes"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_config_scenes.py",
+    "parameter_count": 1,
+    "required_parameter_count": 1,
+    "parameters": {
+      "scene_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "scene_id"
+    ],
+    "example_input": {
+      "scene_id": "<scene_id>"
+    }
+  },
+  {
+    "tool_name": "ha_config_remove_scene",
+    "title": "Remove Scene",
+    "description": "Delete a Home Assistant scene.",
+    "category": "Scenes",
+    "tags": [
+      "Scenes"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_config_scenes.py",
+    "parameter_count": 2,
+    "required_parameter_count": 1,
+    "parameters": {
+      "scene_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "wait": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      }
+    },
+    "required_parameters": [
+      "scene_id"
+    ],
+    "example_input": {
+      "scene_id": "<scene_id>"
+    }
+  },
+  {
+    "tool_name": "ha_config_set_scene",
+    "title": "Create or Update Scene",
+    "description": "Create or update a Home Assistant scene. MUST call ha_get_skill_guide first.",
+    "category": "Scenes",
+    "tags": [
+      "Scenes"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_config_scenes.py",
+    "parameter_count": 6,
+    "required_parameter_count": 1,
+    "parameters": {
+      "scene_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "config": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "python_transform": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "config_hash": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "category": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "wait": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      }
+    },
+    "required_parameters": [
+      "scene_id"
+    ],
+    "example_input": {
+      "scene_id": "<scene_id>"
+    }
+  },
+  {
+    "tool_name": "ha_config_get_script",
+    "title": "Get Script Config",
+    "description": "Retrieve Home Assistant script configuration.",
+    "category": "Scripts",
+    "tags": [
+      "Scripts"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_config_scripts.py",
+    "parameter_count": 1,
+    "required_parameter_count": 1,
+    "parameters": {
+      "script_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "script_id"
+    ],
+    "example_input": {
+      "script_id": "<script_id>"
+    }
+  },
+  {
+    "tool_name": "ha_config_remove_script",
+    "title": "Remove Script",
+    "description": "Delete a Home Assistant script.",
+    "category": "Scripts",
+    "tags": [
+      "Scripts"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_config_scripts.py",
+    "parameter_count": 2,
+    "required_parameter_count": 1,
+    "parameters": {
+      "script_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "wait": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      }
+    },
+    "required_parameters": [
+      "script_id"
+    ],
+    "example_input": {
+      "script_id": "<script_id>"
+    }
+  },
+  {
+    "tool_name": "ha_config_set_script",
+    "title": "Create or Update Script",
+    "description": "Create or update a Home Assistant script. MUST call ha_get_skill_guide first.",
+    "category": "Scripts",
+    "tags": [
+      "Scripts"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_config_scripts.py",
+    "parameter_count": 6,
+    "required_parameter_count": 1,
+    "parameters": {
+      "script_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "config": {
+        "type": "dict",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "python_transform": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "config_hash": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "category": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "wait": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      }
+    },
+    "required_parameters": [
+      "script_id"
+    ],
+    "example_input": {
+      "script_id": "<script_id>"
+    }
+  },
+  {
+    "tool_name": "ha_get_overview",
+    "title": "Get System Overview",
+    "description": "Get AI-friendly system overview with intelligent categorization.",
+    "category": "Search & Discovery",
+    "tags": [
+      "Search & Discovery"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_search.py",
+    "parameter_count": 10,
+    "required_parameter_count": 0,
+    "parameters": {
+      "detail_level": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "minimal"
+      },
+      "domains": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "limit": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "offset": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 0
+      },
+      "max_entities_per_domain": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "include_state": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "include_entity_id": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "include_notifications": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": true
+      },
+      "include_dismissed_repairs": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "fields": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_get_state",
+    "title": "Get Entity State",
+    "description": "Get current status, state, and attributes of one or more entities (lights, switches, sensors, climate, covers, locks, fans, etc.).",
+    "category": "Search & Discovery",
+    "tags": [
+      "Search & Discovery"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_search.py",
+    "parameter_count": 3,
+    "required_parameter_count": 1,
+    "parameters": {
+      "entity_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "fields": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "attribute_keys": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "entity_id"
+    ],
+    "example_input": {
+      "entity_id": "<entity_id>"
+    }
+  },
+  {
+    "tool_name": "ha_search",
+    "title": "Search",
+    "description": "Search for entities (lights, sensors, switches, climate, etc.) by name, domain, or area — AND inside automation/script/scene/helper/dashboard configurations — in one call.",
+    "category": "Search & Discovery",
+    "tags": [
+      "Search & Discovery"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_search.py",
+    "parameter_count": 15,
+    "required_parameter_count": 0,
+    "parameters": {
+      "query": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "domain_filter": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "area_filter": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "search_types": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "limit": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 10
+      },
+      "offset": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 0
+      },
+      "exact_match": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      },
+      "include_hidden": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      },
+      "include_config": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "group_by_domain": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "per_domain_limit": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "state_filter": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "result_fields": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "fields": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "config_time_budget": {
+        "type": "float",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_bulk_control",
+    "title": "Bulk Control",
+    "description": "Control multiple devices with bulk operation support and WebSocket tracking.",
+    "category": "Service & Device Control",
+    "tags": [
+      "Service & Device Control"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_service.py",
+    "parameter_count": 2,
+    "required_parameter_count": 1,
+    "parameters": {
+      "operations": {
+        "type": "list",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "parallel": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      }
+    },
+    "required_parameters": [
+      "operations"
+    ],
+    "example_input": {
+      "operations": []
+    }
+  },
+  {
+    "tool_name": "ha_call_event",
+    "title": "Call Event",
+    "description": "Execute a custom event on the Home Assistant event bus.",
+    "category": "Service & Device Control",
+    "tags": [
+      "Service & Device Control"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_service.py",
+    "parameter_count": 2,
+    "required_parameter_count": 1,
+    "parameters": {
+      "event_type": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "data": {
+        "type": "dict",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "event_type"
+    ],
+    "example_input": {
+      "event_type": "<event_type>"
+    }
+  },
+  {
+    "tool_name": "ha_call_service",
+    "title": "Call Service",
+    "description": "Execute Home Assistant services to control entities and trigger automations.",
+    "category": "Service & Device Control",
+    "tags": [
+      "Service & Device Control"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_service.py",
+    "parameter_count": 9,
+    "required_parameter_count": 2,
+    "parameters": {
+      "domain": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "service": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "entity_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "data": {
+        "type": "dict",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "return_response": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "wait": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      },
+      "verbose": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "result_fields": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "result_attribute_keys": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "domain",
+      "service"
+    ],
+    "example_input": {
+      "domain": "<domain>",
+      "service": "<service>"
+    }
+  },
+  {
+    "tool_name": "ha_get_operation_status",
+    "title": "Get Operation Status",
+    "description": "Check status of one or more device operations with real-time WebSocket verification.",
+    "category": "Service & Device Control",
+    "tags": [
+      "Service & Device Control"
+    ],
+    "read_only": true,
+    "idempotent": false,
+    "source_file": "tools_service.py",
+    "parameter_count": 2,
+    "required_parameter_count": 1,
+    "parameters": {
+      "operation_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "timeout_seconds": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 10
+      }
+    },
+    "required_parameters": [
+      "operation_id"
+    ],
+    "example_input": {
+      "operation_id": "<operation_id>"
+    }
+  },
+  {
+    "tool_name": "ha_list_services",
+    "title": "List Available Services",
+    "description": "List available Home Assistant services with optional pagination and detail control.",
+    "category": "Service & Device Control",
+    "tags": [
+      "Service & Device Control"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_services.py",
+    "parameter_count": 7,
+    "required_parameter_count": 0,
+    "parameters": {
+      "domain": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "query": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "limit": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 50
+      },
+      "offset": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 0
+      },
+      "detail_level": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "summary"
+      },
+      "service_fields": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "fields": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_config_set_yaml",
+    "title": "Raw YAML Config Edit",
+    "description": "Update raw YAML configuration in configuration.yaml or packages/*.yaml (LAST RESORT). MUST call ha_get_skill_guide first.",
+    "category": "System",
+    "tags": [
+      "System",
+      "beta"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_yaml_config.py",
+    "parameter_count": 5,
+    "required_parameter_count": 2,
+    "parameters": {
+      "yaml_path": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "action": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "content": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "file": {
+        "type": "str",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "configuration.yaml"
+      },
+      "backup": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      }
+    },
+    "required_parameters": [
+      "yaml_path",
+      "action"
+    ],
+    "example_input": {
+      "yaml_path": "<yaml_path>",
+      "action": "<action>"
+    }
+  },
+  {
+    "tool_name": "ha_get_updates",
+    "title": "Get Updates",
+    "description": "Get update information -- list all updates or get details for a specific one.",
+    "category": "System",
+    "tags": [
+      "System"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_updates.py",
+    "parameter_count": 3,
+    "required_parameter_count": 0,
+    "parameters": {
+      "entity_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "include_skipped": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "include_release_notes": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_manage_backup",
+    "title": "Manage Backups",
+    "description": "Polymorphic backup tool. See the tool description for the routing matrix.",
+    "category": "System",
+    "tags": [
+      "System"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "backup.py",
+    "parameter_count": 10,
+    "required_parameter_count": 2,
+    "parameters": {
+      "scope": {
+        "type": "Literal",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "action": {
+        "type": "Literal",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "name": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "backup_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "restore_database": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      },
+      "domain": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "entity_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "backup_name": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "older_than_days": {
+        "type": "int",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "limit": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 200
+      }
+    },
+    "required_parameters": [
+      "scope",
+      "action"
+    ],
+    "example_input": {
+      "scope": "<valid_literal>",
+      "action": "<valid_literal>"
+    }
+  },
+  {
+    "tool_name": "ha_manage_custom_tool",
+    "title": "Custom Tool",
+    "description": "Create and run a custom tool in a sandbox, or manage saved custom tools.",
+    "category": "System",
+    "tags": [
+      "System",
+      "beta"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_code.py",
+    "parameter_count": 5,
+    "required_parameter_count": 0,
+    "parameters": {
+      "code": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "justification": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "save_as": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "run_saved": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "list_saved": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_reload_core",
+    "title": "Reload Core Components",
+    "description": "Reload Home Assistant configuration without full restart.",
+    "category": "System",
+    "tags": [
+      "System"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_system.py",
+    "parameter_count": 1,
+    "required_parameter_count": 0,
+    "parameters": {
+      "target": {
+        "type": "str",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": "all"
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_restart",
+    "title": "Restart Home Assistant",
+    "description": "Restart Home Assistant.",
+    "category": "System",
+    "tags": [
+      "System"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_system.py",
+    "parameter_count": 1,
+    "required_parameter_count": 0,
+    "parameters": {
+      "confirm": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_get_todo",
+    "title": "Get Todo",
+    "description": "Get todo lists or items - list all todo lists or get items from a specific list.",
+    "category": "Todo Lists",
+    "tags": [
+      "Todo Lists"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_todo.py",
+    "parameter_count": 2,
+    "required_parameter_count": 0,
+    "parameters": {
+      "entity_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "status": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_remove_todo_item",
+    "title": "Remove Todo Item",
+    "description": "Remove an item from a Home Assistant todo list.",
+    "category": "Todo Lists",
+    "tags": [
+      "Todo Lists"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_todo.py",
+    "parameter_count": 2,
+    "required_parameter_count": 2,
+    "parameters": {
+      "entity_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "item": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "entity_id",
+      "item"
+    ],
+    "example_input": {
+      "entity_id": "<entity_id>",
+      "item": "<item>"
+    }
+  },
+  {
+    "tool_name": "ha_set_todo_item",
+    "title": "Set Todo Item",
+    "description": "Create or update a todo item in Home Assistant.",
+    "category": "Todo Lists",
+    "tags": [
+      "Todo Lists"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_todo.py",
+    "parameter_count": 8,
+    "required_parameter_count": 1,
+    "parameters": {
+      "entity_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "summary": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "item": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "status": {
+        "type": "Literal",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "description": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "due_date": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "due_datetime": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "rename": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "entity_id"
+    ],
+    "example_input": {
+      "entity_id": "<entity_id>"
+    }
+  },
+  {
+    "tool_name": "ha_eval_template",
+    "title": "Evaluate Template",
+    "description": "Evaluate Jinja2 templates using Home Assistant's template engine.",
+    "category": "Utilities",
+    "tags": [
+      "Utilities"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_utility.py",
+    "parameter_count": 3,
+    "required_parameter_count": 1,
+    "parameters": {
+      "template": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      "timeout": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 3
+      },
+      "report_errors": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": true
+      }
+    },
+    "required_parameters": [
+      "template"
+    ],
+    "example_input": {
+      "template": "<template>"
+    }
+  },
+  {
+    "tool_name": "ha_install_mcp_tools",
+    "title": "Install MCP Tools Component",
+    "description": "Install the ha_mcp_tools custom component via HACS.",
+    "category": "Utilities",
+    "tags": [
+      "Utilities",
+      "beta"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_mcp_component.py",
+    "parameter_count": 1,
+    "required_parameter_count": 0,
+    "parameters": {
+      "restart": {
+        "type": "bool",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": false
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_report_issue",
+    "title": "Report Issue or Feedback",
+    "description": "Collect diagnostic information for filing issue reports or feedback.",
+    "category": "Utilities",
+    "tags": [
+      "Utilities"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_bug_report.py",
+    "parameter_count": 1,
+    "required_parameter_count": 0,
+    "parameters": {
+      "tool_call_count": {
+        "type": "int",
+        "nullable": false,
+        "required": false,
+        "description": "",
+        "default": 10
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_get_zone",
+    "title": "Get Zone",
+    "description": "Get zone information - list all zones or get details for a specific one.",
+    "category": "Zones",
+    "tags": [
+      "Zones"
+    ],
+    "read_only": true,
+    "idempotent": true,
+    "source_file": "tools_zones.py",
+    "parameter_count": 1,
+    "required_parameter_count": 0,
+    "parameters": {
+      "zone_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  },
+  {
+    "tool_name": "ha_remove_zone",
+    "title": "Remove Zone",
+    "description": "Remove a Home Assistant zone.",
+    "category": "Zones",
+    "tags": [
+      "Zones"
+    ],
+    "read_only": false,
+    "idempotent": true,
+    "source_file": "tools_zones.py",
+    "parameter_count": 1,
+    "required_parameter_count": 1,
+    "parameters": {
+      "zone_id": {
+        "type": "str",
+        "nullable": false,
+        "required": true,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [
+      "zone_id"
+    ],
+    "example_input": {
+      "zone_id": "<zone_id>"
+    }
+  },
+  {
+    "tool_name": "ha_set_zone",
+    "title": "Set Zone",
+    "description": "Create or update a Home Assistant zone.",
+    "category": "Zones",
+    "tags": [
+      "Zones"
+    ],
+    "read_only": false,
+    "idempotent": false,
+    "source_file": "tools_zones.py",
+    "parameter_count": 7,
+    "required_parameter_count": 0,
+    "parameters": {
+      "name": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "latitude": {
+        "type": "float",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "longitude": {
+        "type": "float",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "zone_id": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "radius": {
+        "type": "float",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "icon": {
+        "type": "str",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      "passive": {
+        "type": "bool",
+        "nullable": true,
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    },
+    "required_parameters": [],
+    "example_input": {}
+  }
+]

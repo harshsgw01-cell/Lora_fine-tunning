@@ -1,0 +1,13 @@
+{
+  "_description": "LoRA hyperparameters for Gemma 4 E2B fine-tuning",
+  "r": 32,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
+  "bias": "none",
+  "task_type": "CAUSAL_LM",
+  "fan_in_fan_out": false,
+  "modules_to_save": null,
+  "layers_pattern": null,
+  "layers_to_transform": null
+}

@@ -1,0 +1,261 @@
+{
+  "timestamp": "2026-06-16T14:12:23.196827",
+  "system": "Windows-10-10.0.19045-SP0",
+  "hostname": "DESKTOP-AS9FLPB",
+  "checks": {
+    "python": {
+      "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "executable": "C:\\Users\\DX_TWO\\HarshReact\\Homeassistance_Ai\\ha-mcp-fine-tuning\\venv\\Scripts\\python.exe",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "architecture": "64bit",
+      "valid": true,
+      "status": "PASS"
+    },
+    "pip": {
+      "status": "PASS",
+      "version": "pip 24.0 from C:\\Users\\DX_TWO\\HarshReact\\Homeassistance_Ai\\ha-mcp-fine-tuning\\venv\\Lib\\site-packages\\pip (python 3.11)"
+    },
+    "packages": {
+      "torch": {
+        "installed": true,
+        "version": "2.12.0+cpu",
+        "required": "2.4.0",
+        "status": "PASS"
+      },
+      "transformers": {
+        "installed": true,
+        "version": "5.12.1",
+        "required": "4.44.0",
+        "status": "PASS"
+      },
+      "accelerate": {
+        "installed": true,
+        "version": "1.14.0",
+        "required": "0.33.0",
+        "status": "PASS"
+      },
+      "datasets": {
+        "installed": true,
+        "version": "5.0.0",
+        "required": "2.20.0",
+        "status": "PASS"
+      },
+      "peft": {
+        "installed": true,
+        "version": "0.19.1",
+        "required": "0.12.0",
+        "status": "PASS"
+      },
+      "bitsandbytes": {
+        "installed": true,
+        "version": "0.49.2",
+        "required": "0.43.0",
+        "status": "PASS"
+      },
+      "trl": {
+        "installed": true,
+        "version": "1.6.0",
+        "required": "0.9.0",
+        "status": "PASS"
+      },
+      "scikit-learn": {
+        "installed": true,
+        "version": "1.9.0",
+        "required": "1.5.0",
+        "status": "PASS"
+      },
+      "matplotlib": {
+        "installed": true,
+        "version": "3.11.0",
+        "required": "3.9.0",
+        "status": "PASS"
+      },
+      "sentencepiece": {
+        "installed": true,
+        "version": "0.2.1",
+        "required": "0.2.0",
+        "status": "PASS"
+      },
+      "protobuf": {
+        "installed": true,
+        "version": "7.35.1",
+        "required": "5.27.0",
+        "status": "PASS"
+      },
+      "tensorboard": {
+        "installed": true,
+        "version": "2.20.0",
+        "required": "2.17.0",
+        "status": "PASS"
+      },
+      "einops": {
+        "installed": true,
+        "version": "0.8.2",
+        "required": "0.8.0",
+        "status": "PASS"
+      },
+      "huggingface_hub": {
+        "installed": true,
+        "version": "1.19.0",
+        "required": "0.24.0",
+        "status": "PASS"
+      },
+      "deepspeed": {
+        "installed": false,
+        "version": "not installed",
+        "required": "0.14.0",
+        "status": "INFO"
+      },
+      "optimum": {
+        "installed": false,
+        "version": "not installed",
+        "required": "1.21.0",
+        "status": "INFO"
+      }
+    },
+    "gpu": {
+      "cuda_available": false,
+      "cuda_version": null,
+      "device_count": 0,
+      "devices": [],
+      "status": "FAIL",
+      "message": "CUDA not available. Training will run on CPU (very slow)."
+    },
+    "disk_space": {
+      "total_gb": 239.36,
+      "used_gb": 207.06,
+      "free_gb": 32.3,
+      "status": "PASS"
+    },
+    "environment_variables": {
+      "MODEL_NAME": {
+        "set": false,
+        "default": "google/gemma-4-E2B",
+        "status": "INFO"
+      },
+      "USE_4BIT": {
+        "set": false,
+        "default": "true",
+        "status": "INFO"
+      },
+      "OUTPUT_DIR": {
+        "set": false,
+        "default": null,
+        "status": "INFO"
+      },
+      "HF_TOKEN": {
+        "set": false,
+        "default": null,
+        "status": "INFO"
+      },
+      "WANDB_API_KEY": {
+        "set": false,
+        "default": null,
+        "status": "INFO"
+      }
+    },
+    "hf_access": {
+      "hub_available": true,
+      "logged_in": true,
+      "model_access": true,
+      "token_configured": false,
+      "status": "PASS",
+      "model_info": {
+        "id": "google/gemma-4-E2B",
+        "private": false,
+        "downloads": 445412
+      }
+    },
+    "project_structure": {
+      "dir:config": {
+        "exists": true,
+        "status": "PASS"
+      },
+      "dir:data": {
+        "exists": true,
+        "status": "PASS"
+      },
+      "dir:scripts": {
+        "exists": true,
+        "status": "PASS"
+      },
+      "dir:outputs": {
+        "exists": true,
+        "status": "PASS"
+      },
+      "file:config/lora_config.json": {
+        "exists": true,
+        "status": "PASS"
+      },
+      "file:config/training_config.json": {
+        "exists": true,
+        "status": "PASS"
+      },
+      "file:config/dataset_config.json": {
+        "exists": true,
+        "status": "PASS"
+      },
+      "file:config/tool_groups.json": {
+        "exists": true,
+        "status": "PASS"
+      },
+      "file:scripts/utils.py": {
+        "exists": true,
+        "status": "PASS"
+      },
+      "file:scripts/dataset_builder.py": {
+        "exists": true,
+        "status": "PASS"
+      },
+      "file:scripts/train_lora.py": {
+        "exists": true,
+        "status": "PASS"
+      },
+      "file:scripts/evaluate.py": {
+        "exists": true,
+        "status": "PASS"
+      },
+      "file:scripts/export_model.py": {
+        "exists": true,
+        "status": "PASS"
+      },
+      "file:ha-mcp/site/src/data/tools.json": {
+        "exists": true,
+        "status": "PASS"
+      }
+    },
+    "data": {
+      "data/train.jsonl": {
+        "exists": true,
+        "lines": 13192,
+        "status": "PASS"
+      },
+      "data/validation.jsonl": {
+        "exists": true,
+        "lines": 1649,
+        "status": "PASS"
+      },
+      "data/test.jsonl": {
+        "exists": true,
+        "lines": 1649,
+        "status": "PASS"
+      },
+      "data/dataset_manifest.json": {
+        "exists": true,
+        "total_samples": 16475,
+        "tools_covered": 83,
+        "status": "PASS"
+      }
+    }
+  },
+  "summary": {
+    "overall_pass": false,
+    "counts": {
+      "PASS": 36,
+      "FAIL": 1,
+      "WARN": 0,
+      "INFO": 7
+    },
+    "conclusion": "SYSTEM NOT READY - See failures above"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "_description": "Dataset generation configuration",
+  "samples_per_tool": {
+    "single_tool": 150,
+    "min": 50,
+    "standard": 50,
+    "edge_case": 50
+  },
+  "multi_tool_ratio": {
+    "two_tool": 0.40,
+    "three_tool": 0.20,
+    "four_plus_tool": 0.10
+  },
+  "total_target_samples": 20000,
+  "train_ratio": 0.80,
+  "validation_ratio": 0.10,
+  "test_ratio": 0.10,
+  "seed": 42,
+  "max_multi_tool_steps": 6,
+  "entity_prefixes": ["light", "switch", "sensor", "binary_sensor", "climate", "cover", "lock", "fan", "media_player", "vacuum", "alarm_control_panel", "camera", "scene", "script", "automation", "input_boolean", "input_number", "input_select", "input_text", "timer", "counter", "group", "zone"],
+  "area_names": ["living_room", "bedroom", "kitchen", "bathroom", "garage", "office", "dining_room", "hallway", "garden", "basement", "guest_room", "laundry_room", "study", "patio", "entrance"],
+  "device_types": ["smart_speaker", "tv", "thermostat", "door_sensor", "motion_sensor", "smart_plug", "light_bulb", "curtain_motor", "air_purifier", "humidifier"],
+  "prompt_templates_file": null
+}
